@@ -318,6 +318,8 @@ a.brand{font:800 clamp(17px,1.45vw,26px)/1 var(--heading);gap:10px;white-space:n
 .job{padding:17px;display:flex;flex-direction:column;gap:10px;border-radius:13px;border:1px solid var(--edge)}
 .job h3{margin-top:5px}
 .job p{font-size:13px;margin-bottom:4px}
+.job.job-paid{background:#ecf7f3;border-color:#b9dcd2}
+.job-paid .job-head:last-child small{font-weight:700;color:var(--pine)}
 .job-head b{color:var(--pine);font-size:17px;letter-spacing:-.03em}
 .job-head:last-child{padding-top:11px;border-top:1px solid var(--edge);margin-top:auto}
 .stop{display:flex;align-items:flex-start;gap:12px;border-top:1px solid var(--edge);padding-top:14px}
