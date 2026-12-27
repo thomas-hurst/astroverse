@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b473d">
+<title>Marisol Beach · Street survey | Astroverse</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/astroverse/estates/coast.css">
+<script type="module" src="/astroverse/estates/coast.js"></script>
+</head>
+<body>
+<header>
+ <a class="brand" href="/astroverse/estates/" aria-label="Astroverse Estates"><img id="mark" alt="" width="34" height="34"> Astroverse <em>Estates</em></a>
+ <span class="folio">Marisol Beach <i></i> Street survey</span>
+ <a class="button back" href="/astroverse/estates/">Explore listings <span>↗</span></a>
+</header>
+<main>
+ <aside>
+  <div id="photo"><img id="avenue" alt="Driving along Collins Avenue at sunset in Astroverse"><small>Collins Avenue · Afterglow</small></div>
+  <div class="copy">
+   <h1>Marisol Beach</h1>
+   <p class="lead">From 7th to 14th Street, follow a coastal grid from Miami Beach into Astroverse.</p>
+   <div class="fact"><b><span id="total"></span> km<small>Streets</small></b><b><span id="walk"></span> km<small>Beachwalk</small></b><b>80<small>Businesses</small></b></div>
+   <h2>Find a block</h2>
+   <div class="set">
+    <label>Cross street<select id="street" aria-label="Cross street"></select></label>
+    <label>Avenue<select id="way" aria-label="Avenue"></select></label>
+   </div>
+   <div id="reading" aria-live="polite">
+     <h3 id="place"></h3>
+     <div class="measure"><b id="level"></b> km/km² <span id="meters"></span></div>
+     <div class="scale"><i></i></div>
+     <div class="ends"><span>0</span><button id="busiest">View peak <strong></strong> ↗</button></div>
+   </div>
+   <div class="door">
+     <label>Explore a business<select id="business" aria-label="Choose a business"></select></label>
+     <strong id="price"></strong>
+   </div>
+   <p id="space"></p>
+   <div class="links"><a id="listing" class="button">View listing ↗</a><a id="visit" class="button">Visit in game ↗</a></div>
+   <details>
+     <summary>How the map was measured</summary>
+     <p>Each colour shows kilometres of street per square kilometre around a point. The map samples a 3 m grid. Tap anywhere for a reading within an 80 m radius. A white ring marks the measured area.</p>
+     <p>Washington Avenue has two mapped sides. Both count. A street contributes only its length inside the circle and the survey boundary. The circuit, causeway and beach path are excluded.</p>
+     <p>One surveyed metre equals one game metre along these streets. The new buildings, prices, transfer stop and circuit are part of Astroverse. All prices are refundable deposits in game credits. Check the website for availability.</p>
+     <p>Grid aligned with Collins Avenue. Credit goes to <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License 1.0</a>.</p>
+     <button id="download">Download street data ↓</button>
+   </details>
+  </div>
+ </aside>
+ <section id="plan" aria-label="Coastal street map">
+  <canvas tabindex="0" aria-label="Select a point to measure the nearby streets. Drag to pan, pinch or use plus and minus to zoom. Arrow keys move the sample."></canvas>
+  <nav aria-label="Map layer"><button id="density" aria-pressed="true">Street density</button><button id="prices" aria-pressed="false">Deposits</button><button id="base" aria-pressed="false">Streets</button></nav>
+  <div id="compass" title="North">N<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 20 22 12 18 4 22Z" fill="#0e3a34"/><path d="M12 0 12 18 4 22Z" fill="#76ad9e"/></svg></div>
+  <div id="tooltip" hidden></div>
+  <div class="zoom"><button id="full" aria-label="Fit the entire district" title="Fit district">⌖</button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
+  <div class="legend" id="heat"><b>Road length</b><div class="scale"></div><span>0</span><span id="high"></span></div>
+  <div class="legend" id="cost" hidden><b>Refundable deposit</b><div class="scale"></div><span id="cheap"></span><span id="dear"></span></div>
+  <div class="mapfoot"><span id="rule"></span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>
+ </section>
+</main>
+</body>
+</html>

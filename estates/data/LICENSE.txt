@@ -1,0 +1,6 @@
+Marisol Beach. Original game architecture and street furniture by Astroverse.
+Survey coordinates and geometry adapted from OpenStreetMap.
+© OpenStreetMap contributors. https://www.openstreetmap.org/copyright
+Street survey database made available under the Open Database License 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+Download the derived geometry at /astroverse/estates/data/marisol.json and the road and lot plan at /astroverse/estates/plans.json (worlds, id 4).
