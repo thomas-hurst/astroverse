@@ -183,6 +183,11 @@ a.brand{font:800 clamp(17px,1.45vw,26px)/1 var(--heading);gap:10px;white-space:n
 .map-card b{font-size:15px}.map-card strong{font-size:17px;color:var(--pine)}
 #preview .icon-btn{position:absolute;top:5px;right:4px;width:30px;height:30px}
 #preview .icon-btn svg{width:16px;height:16px}
+.map-tools .av-global{color:#075b50;background:#f7fffb}
+#sheet.world-sheet .world-cards+.solid{margin-bottom:10px}
+@media(max-width:1200px){#mapPane #inView{top:72px;right:12px}}
+@media(max-width:850px){#mapPane #inView{top:61px}}
+@media(max-width:385px){#mapPane .map-tools .map-btn{font-size:11px;padding-inline:7px}#mapPane .map-tools .map-btn svg{display:none}}
 /* Listing reader, account sheets, shared controls */
 #sheet{--pad:26px;max-width:none;max-height:none;width:min(520px,100% - 36px);padding:0;border:none;border-radius:20px;box-shadow:0 30px 120px #0a25263d;color:var(--ink);overflow:hidden;background:white}
 #sheet::backdrop{background:#0b252799;backdrop-filter:blur(3px)}
@@ -606,3 +611,11 @@ a.brand{font:800 clamp(17px,1.45vw,26px)/1 var(--heading);gap:10px;white-space:n
 }
 
 .mast .brand:after{content:'Guest';font:600 11px Inter,sans-serif;border:1px solid #9db1af;border-radius:5px;padding:3px 5px;color:#284641} @media(max-width:650px){.mast .brand:after{display:none}} .sheet-body .login-form label{min-width:0}.sheet-body .login-form input{max-width:100%}
+.fm-cars{display:grid;gap:8px;margin-top:14px}
+.fm-car{border:1px solid #899fa84a;border-radius:14px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;text-align:left}
+.fm-car strong{font-size:16px;line-height:1.4}
+.fm-car small{display:block;font-size:12px;opacity:.8;margin:2px 0}
+.fm-car>span{font-size:13px;opacity:.86;font-variant-numeric:tabular-nums}
+.fm-car .es-row{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.fm-car .es-row button{padding:9px 12px}
+.fm-cars+button{margin-top:12px}
