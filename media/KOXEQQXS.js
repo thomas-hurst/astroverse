@@ -1,11 +1,11 @@
 var Q=`<!doctype html>
-<html lang="en">
+<html lang="en" data-records="arcade">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#070f22">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src https://draftandco.space/api/astrotilt; base-uri 'none'; form-action 'none'">
 <title>ASTROTILT \xB7 Five Worlds</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23091630'/%3E%3Cpath fill='%23ffe594' d='M35 5l6 18 20 1-17 13 4 18-16-10-18 10 6-20L6 23h20z'/%3E%3Cellipse cx='32' cy='33' rx='31' ry='10' stroke='%23ff9331' stroke-width='4' fill='none' transform='rotate(-27 32 33)'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box}
@@ -118,7 +118,8 @@ dt{font-weight:bold}dd{margin:0}
 .message{width:min(86%,353px);padding:clamp(18px,3vh,34px);text-align:center;max-height:97%;overflow:auto}
 .message .kicker{justify-content:center;font-size:12px}
 .message>button{width:100%;margin-top:12px}
-#initials-wrap{display:flex;align-items:center;gap:8px;font-size:14px;justify-content:center}
+#initials-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;justify-content:center}
+#post-note{flex-basis:100%;line-height:1.4;color:#cbdbef}
 #initials{font:700 17px Consolas,monospace;letter-spacing:2px;width:64px;padding:8px;text-transform:uppercase;background:#070d1b;border:1px solid var(--accent);border-radius:6px;text-align:center;color:#ffc967}
 #save-score{padding:7px 10px}
 table{width:100%;border-collapse:collapse;font-size:14px;font-family:Consolas,monospace}
@@ -301,7 +302,7 @@ th:last-child,td:last-child{text-align:right}
    <section class="message" aria-labelledby="overlay-title">
     <div id="overlay-caption" class="kicker"></div>
     <h2 id="overlay-title"></h2><p id="overlay-text"></p>
-    <div id="initials-wrap" hidden><label for="initials">High score</label><input id="initials" maxlength="3" value="ACE" autocomplete="off" spellcheck="false"><button id="save-score">Save</button></div>
+    <div id="initials-wrap" hidden><span id="post-note" role="status" hidden></span><label for="initials">Initials</label><input id="initials" maxlength="3" value="ACE" autocomplete="off" spellcheck="false" aria-describedby="post-note"><button id="save-score">Save</button></div>
     <button id="overlay-action" class="primary"></button>
     <button id="secondary"></button>
    </section>
@@ -359,7 +360,7 @@ th:last-child,td:last-child{text-align:right}
 <div class="kicker">Local records</div><h2 id="scores-title">High scores</h2>
 <div id="records"></div><h3 id="table-title"></h3>
 <table><thead><tr><th>#</th><th>Pilot</th><th>Rank</th><th>Score</th></tr></thead><tbody id="scores-tbody"></tbody></table>
-<p id="storage-note"></p>
+<p id="storage-note" role="status"></p>
 </dialog>
 <script>
 (() => {
@@ -556,13 +557,28 @@ const LEVELS = [
 ];
 const PEARLS=[[141,181],[263,166],[200,250],[119,271],[290,277],[241,329],[122,373],[194,430],[291,421]];
 const storageKey="draftco:star-relay:worlds.v1";
+const recordsMode=typeof document==="undefined"?"":document.documentElement.dataset.records;
+const publicBoard=recordsMode==="cloud"||recordsMode==="arcade";
+const progressKey=publicBoard?storageKey+".clears":storageKey;
 const fmt=n=>n.toLocaleString("en-US"), pad=n=>String(n).padStart(2,"0");
 const profile=LEVELS.map(()=>({cleared:false,best:0,scores:[]}));
 let levelIndex=0, world=LEVELS[0], writable=true;
 function readProgress(){
   try {
-    const data=JSON.parse(localStorage.getItem(storageKey)||"null");
-    if(!data)return;
+    if(publicBoard){
+      const data=JSON.parse(localStorage.getItem(progressKey)||localStorage.getItem(storageKey)||"null");
+      if(Number.isInteger(data?.selected)&&LEVELS[data.selected])levelIndex=data.selected;
+      profile.forEach((p,i)=>{p.cleared=data?.levels?.[i]?.cleared===true});
+      return;
+    }
+    let data=JSON.parse(localStorage.getItem(storageKey)||"null");
+    // Only seed the first table on this browser. A previous score never clears a world.
+    if(!data){
+      const best=Number(localStorage.getItem("draftco:star-relay:best.v1"));
+      let scores=[];
+      try{scores=JSON.parse(localStorage.getItem("draftco:star-relay:scores.v1")||"[]")}catch{}
+      data={levels:[{best,scores}]};
+    }
     if(Number.isInteger(data.selected)&&LEVELS[data.selected])levelIndex=data.selected;
     profile.forEach((p,i)=>{
       const row=data.levels?.[i];
@@ -575,7 +591,10 @@ function readProgress(){
   } catch {}
 }
 function storeProgress(){
-  try {localStorage.setItem(storageKey,JSON.stringify({selected:levelIndex,levels:profile}));writable=true;}
+  try {
+    const levels=publicBoard?profile.map(({cleared})=>({cleared})):profile;
+    localStorage.setItem(progressKey,JSON.stringify({selected:levelIndex,levels}));writable=true;
+  }
   catch {writable=false;}
 }
 function useLayout(i){
@@ -2332,12 +2351,53 @@ function showRoute(){
 }
 function focusTable(){canvas.focus({preventScroll:true})}
 function stopped(){return game.paused||game.phase==="gameover"||hiddenByDesktop||document.hidden}
-function validScore(){const s=profile[levelIndex].scores;return game.score>0&&!scoreSubmitted&&(s.length<5||game.score>s[4].score)}
+const notice="Your initials, rank and points will be public.";
+let round=0,posting=false,viewed=-1;
+const revisions=profile.map(()=>0);
+function resetPost(){
+ posting=false;
+ $("initials").disabled=$("save-score").disabled=false;
+ text("save-score","Post publicly");text("post-note",notice)
+}
+async function boardRequest(i,entry){
+ const signal=AbortSignal.timeout(12000);
+ const url=(recordsMode==="arcade"?"https://draftandco.space":"")+"/api/astrotilt?table="+i;
+ const response=entry&&recordsMode==="cloud"
+   ?await window.postPinballScore(i,entry,signal)
+   :await fetch(url,{signal,credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",
+     ...(entry?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(entry)}:{})});
+ if(!response.ok)throw new Error("Board unavailable");
+ const data=await response.json();
+ if(!Array.isArray(data.scores)||(entry&&typeof data.posted!=="boolean"))throw new Error("Invalid board");
+ const scores=data.scores.slice(0,5).map(s=>({init:s.init,rank:RANKS[s.rank],score:s.score}));
+ return {scores,posted:data.posted}
+}
+function receiveScores(i,scores){
+ profile[i].scores=scores;profile[i].best=scores[0]?.score||0;
+ if(i===levelIndex)text("best",scores.length?fmt(profile[i].best):"\u2014")
+}
+async function refreshScores(i){
+ const revision=++revisions[i];
+ try{
+   const {scores}=await boardRequest(i);
+   if(revisions[i]!==revision)return;
+   receiveScores(i,scores);
+   if(viewed===i)renderScores(i,scores.length?"Shared across Draft & Co and Astroverse.":"No public scores yet. Be the first!")
+ }catch{
+   if(revisions[i]===revision&&viewed===i)renderScores(i,"Couldn\u2019t refresh. Select this table again to retry.")
+ }
+}
+function validScore(){const s=profile[levelIndex].scores;return game.score>0&&!scoreSubmitted&&(publicBoard||s.length<5||game.score>s[4].score)}
 function viewScores(i){
+ viewed=i;
+ renderScores(i,"Loading public scores\u2026");
+ if(publicBoard)refreshScores(i)
+}
+function renderScores(i,note){
  $("records").replaceChildren();
  profile.forEach((r,j)=>{
    const item=document.createElement("button");
-   item.innerHTML="<span>"+(r.cleared?"\u2605 ":"")+LEVELS[j].name+"</span><span>"+fmt(r.best)+"</span>";
+   item.innerHTML="<span>"+(r.cleared?"\u2605 ":"")+LEVELS[j].name+"</span><span>"+(publicBoard&&!r.best?"\u2014":fmt(r.best))+"</span>";
    item.classList.toggle("active",i===j);item.onclick=()=>viewScores(j);$("records").append(item)
  });
  text("table-title",LEVELS[i].name+" \xB7 Top five");
@@ -2346,11 +2406,29 @@ function viewScores(i){
   const row=body.insertRow(),s=profile[i].scores[j];
   for(const v of [j+1,s?.init||"\u2014",s?.rank||"\u2014",s?fmt(s.score):"\u2014"])row.insertCell().textContent=v
  }
- text("storage-note",writable?"Saved in this browser on this device.":"Browser storage unavailable. Records last for this session.");
+ text("storage-note",publicBoard?note:writable?"Saved in this browser on this device.":"Browser storage unavailable. Records last for this session.");
 }
-function saveInitials(){
- if(game.phase!=="gameover"||!validScore())return;
+async function saveInitials(){
+ if(game.phase!=="gameover"||posting||!validScore())return;
  const p=profile[levelIndex],init=$("initials").value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,3)||"ACE";
+ if(publicBoard){
+   const current=round,i=levelIndex;
+   posting=true;$("initials").disabled=$("save-score").disabled=true;
+   text("post-note","Posting to the public board\u2026");
+   try{
+     const {scores,posted}=await boardRequest(i,{init,rank:game.rankIndex,score:game.score});
+     if(current!==round)return;
+     revisions[i]++;receiveScores(i,scores);
+     scoreSubmitted=true;lastPanel="";updateHUD();
+     viewed=i;renderScores(i,posted?"Posted to the public top five.":"Outside the public top five. No score saved.");
+     openDialog($("dlg-scores"))
+   }catch{
+     if(current!==round)return;
+     resetPost();text("post-note","Post unconfirmed. Retry here while online. "+notice);
+     text("save-score","Retry post")
+   }
+   return;
+ }
  p.scores.push({init,rank:game.rank,score:game.score});
  p.scores.sort((a,b)=>b.score-a.score);p.scores.length=Math.min(5,p.scores.length);
  storeProgress();scoreSubmitted=true;lastPanel="";updateHUD();viewScores(levelIndex);openDialog($("dlg-scores"))
@@ -2405,10 +2483,10 @@ function updateHUD(){
  const stamp=[mode,levelIndex,game.score,game.multiplier,game.lives,game.extraBalls,game.phaseLabel,game.status,game.tiltWarnings,game.tilted,save,game.kickbackLit,game.wormholeLocks,game.spinning,game.reelSummary,game.balls.length,game.missionProgress,game.returns,game.mission,game.cleared,pause,scoreSubmitted,!!document.querySelector("dialog[open]")].join("|");
  if(stamp===lastPanel)return; lastPanel=stamp;
  const p=profile[levelIndex];
- if(game.best>p.best){p.best=game.best;storeProgress()}
+ if(!publicBoard&&game.best>p.best){p.best=game.best;storeProgress()}
  const active=game.currentMission, goalMet=game.missionProgress>=active.need,scoreMet=game.score>=world.threshold;
  text("score",fmt(game.score));$("score").classList.toggle("long",game.score>=1000000);
- text("best",fmt(p.best));text("mult",game.multiplier+"\xD7");
+ text("best",publicBoard&&!p.best?"\u2014":fmt(p.best));text("mult",game.multiplier+"\xD7");
  const dots=$("ball-lights");
  if(dots.children.length!==3+game.extraBalls){dots.replaceChildren();for(let j=0;j<3+game.extraBalls;j++)dots.append(document.createElement('i'))}
  Array.from(dots.children).forEach((d,i)=>d.className=i>=3?"extra":i>=game.lives?"spent":"");
@@ -2484,6 +2562,8 @@ function closeDialog(dlg){
  sync();if(!stopped())focusTable()
 }
 function startLevel(i){
+ round++;
+ if(publicBoard){resetPost();refreshScores(i)}
  held.clear();audio.stop();
  useLayout(i);game.best=profile[i].best;game.restart();
  finishedSet=false;scoreSubmitted=false;$("initials").value="ACE";lastPanel="";lastOverlay="";
@@ -2493,7 +2573,7 @@ function requestStart(i){
  if(game.phase!=="gameover"&&(game.score||game.phase!=="plunger"||game.ballNumber!==1||game.relaunch)){
   pending=i;const reset=levelIndex===i;
   text("confirm-title",reset?"Restart this level?":"Switch to "+LEVELS[i].name+"?");
-  text("confirm-desc","This will end the current round. Level clears and best scores are kept.");
+  text("confirm-desc",publicBoard?"This ends your round without posting. Level clears are kept.":"This will end the current round. Level clears and best scores are kept.");
   text("confirm",reset?"Restart":"Switch level");openDialog($("dlg-confirm"))
  }else startLevel(i)
 }
@@ -2514,6 +2594,13 @@ $("btn-crt").onclick=()=>{
 };
 $("overlay-action").onclick=()=>overlayAction?.();
 $("secondary").onclick=()=>secondaryAction?.();
+if(publicBoard){
+ $("dlg-scores").querySelector(".kicker").textContent="Public records";
+ $("post-note").hidden=false;
+ const help=Array.from(document.querySelectorAll("dialog p")).find(p=>p.textContent.includes("Your best scores"));
+ if(help)help.textContent=help.textContent.replace("Your best scores and level clears stay in this browser.","Level clears stay here. Post your initials, rank and points to the shared public top five after a game.");
+ resetPost();refreshScores(levelIndex)
+}
 $("save-score").onclick=saveInitials;
 $("initials").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();saveInitials()}};
 window.addEventListener("resize",()=>{lastPanel="";updateHUD()});
