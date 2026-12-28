@@ -6,6 +6,8 @@ Signed-in residents in the shared world can see each other's steps and direction
 
 The source suite passed 348 tests. Three isolated browsers using the lobby SQL exercised a late arrival, separate directions, touch input, a connection loss, rejoining and opting out. Checked guest entry, Estates tours, proximity text and optional voice separately. Live signed-in sessions on independent devices remain untested.
 
+The shared camera now leaves room for an outstretched hand in front of the body. A full left and right sweep kept the fingertips in frame across three views at desktop and phone widths. The initial dance release at `55ce7f6ad063` passed all 54 hosted path checks, the public beach controls, the Draft & Co links and a three-person replay using public assets with isolated accounts.
+
 The distribution has 1,516 web files including six previous scripts for cached clients. Check hosted bytes and Draft & Co routes after deployment. Roll back as a complete set to `5a2c6b636a54` if needed.
 
 ## 2026-12-28 · Play and Estates
