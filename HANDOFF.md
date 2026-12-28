@@ -1,15 +1,21 @@
 # Astroverse · Handoff
 
-## 2026-12-27 · Source baseline `68ae1c084a62`
+## 2026-12-28 · Play and Estates
 
-Added the continuity record. Reviewed repository structure and project-specific sources. This pass changes documentation only. No runtime checks or live release verification were performed for this baseline.
+Updated the public distribution from the matching authoring source. The arrival screen and Estates share the inventory and use verified availability for residents. The first visit to each indoor activity now loads its data on demand. Improved nearby chat, directional voice and entry at High Tide. Corrected ownership lookup on vehicle links and the pointed models at the Marisol fireworks stand.
 
-## Next check
+**Local verification.** All 338 automated checks passed. Exercised mobile and desktop layouts, 3D tours, the property-to-street link, account review, both customization tools and creator draft round trips. Interrupted the engine and an activity download, retried, resumed the desktop, and played all five tables inside the arcade. Tested seven vehicle entry cases. The transfer experiment and limitations are in [Future capabilities](FUTURE_CAPABILITIES.md).
+
+Two isolated browsers tested proximity text, generated audio, mic denial, range, mute, reconnection and undelivered drafts. An isolated database covered active ownership, the exact 30-day voting boundary, vote changes, council approval, DJ handoff and credits. No live votes, approvals, property transfers or account changes were needed. Physical phones, live microphones, cross-network audio and a load test remain open.
+
+**Release state.** The candidate contains 1,509 public files. The previous distribution is recoverable from `7f8cebe4e14d`. Use a single complete revision for rollback. Verify hosted bytes and the Draft & Co entry points after a Pages deployment. A successful local test alone does not establish hosted status.
+
+## Local checks
 
 From a parent folder containing the checkout named `astroverse`, serve locally with `python3 -m http.server 4173 --bind 127.0.0.1`. Open [the tour](http://127.0.0.1:4173/astroverse/), [the introduction](http://127.0.0.1:4173/astroverse/about.html) and [the game](http://127.0.0.1:4173/astroverse/play/). Use a clean test profile with external writes disabled. Check the asset paths, a guest tour, touch navigation and a failed engine load.
 
 ## Where to resume
 
-Identify the matching editable sources for the bundled engine. Compare the public voting description with current behavior using synthetic fixtures before any governance changes. Record local and hosted checks separately.
+Follow [Current limitations](CURRENT_LIMITATIONS.md) for device and independent-network verification. Keep the visitor routes independent from ownership, microphone permission and council approval.
 
-After a change, record the revision, observed results, skipped checks, release status and next unresolved question here. Keep older decisions in [Decisions](DECISIONS.md).
+The continuity baseline at `68ae1c084a62` was reviewed on 2026-12-27. See [Decisions](DECISIONS.md) for the previous reasoning and later changes.

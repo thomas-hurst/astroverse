@@ -612,7 +612,7 @@ a.brand{font:800 clamp(17px,1.45vw,26px)/1 var(--heading);gap:10px;white-space:n
   .walk-note{top:8px;max-width:40%;font-size:11px}
 }
 
-.mast .brand:after{content:'Guest';font:600 11px Inter,sans-serif;border:1px solid #9db1af;border-radius:5px;padding:3px 5px;color:#284641} @media(max-width:650px){.mast .brand:after{display:none}} .sheet-body .login-form label{min-width:0}.sheet-body .login-form input{max-width:100%}
+.mast .brand[data-career]:not([data-career='']):after{content:attr(data-career);font:600 11px Inter,sans-serif;border:1px solid #9db1af;border-radius:5px;padding:3px 5px;color:#284641} @media(max-width:650px){.mast .brand[data-career]:not([data-career=""]):after{display:none}} .sheet-body .login-form label{min-width:0}.sheet-body .login-form input{max-width:100%}
 .fm-cars{display:grid;gap:8px;margin-top:14px}
 .fm-car{border:1px solid #899fa84a;border-radius:14px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;text-align:left}
 .fm-car strong{font-size:16px;line-height:1.4}
@@ -621,3 +621,49 @@ a.brand{font:800 clamp(17px,1.45vw,26px)/1 var(--heading);gap:10px;white-space:n
 .fm-car .es-row{margin:0;display:flex;flex-wrap:wrap;gap:6px}
 .fm-car .es-row button{padding:9px 12px}
 .fm-cars+button{margin-top:12px}
+
+.av-intro{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px var(--gutter);background:var(--mint);color:var(--deep);border-bottom:1px solid var(--edge);font-size:13px;line-height:1.4;flex:none}
+.av-intro a{font-weight:750;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.av-intro span{font-weight:450}
+#sheet .es-auth{min-width:0;grid-template-columns:minmax(0,1fr);gap:12px}
+#sheet .es-reveal{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:30px;font-size:13px;width:fit-content;color:var(--ink)}
+#sheet .es-reveal input{accent-color:var(--pine);width:17px;height:17px}
+#sheet .es-auth input[name]{min-height:44px;background:white}
+#sheet .es-social-note{background:var(--stone);color:#405d58;border-radius:12px;padding:12px 14px;font-size:13px}
+#sheet.manager:has(.es-auth){max-width:500px}
+#sheet.manager .es-row button.primary:hover:not(:disabled){background:var(--deep)}
+@media(max-width:935px){.av-intro span{display:none}}
+@media(max-width:660px){.av-intro{padding:7px 14px;line-height:1.35;font-size:12px;gap:8px}.av-intro strong{display:block}.av-intro div{max-width:175px}.av-intro a{font-size:11px}}
+@media(max-width:490px){
+ .mast{padding-inline:12px}
+ .brand em{display:none}
+ .mast .access{gap:4px}
+ .mast .access button{font-size:13px;min-height:41px;padding-inline:7px}
+ .mast .access .game-link{padding-inline:10px;min-height:40px}
+ .mast .access .creator-link{width:39px;border:1px solid var(--edge);border-radius:10px}
+ .mast .access .creator-link span{display:none}
+ .mast .access .creator-link svg{display:block}
+ .av-intro{justify-content:center;padding-block:8px}
+ .av-intro div{display:none}
+ .av-intro a{font-size:12px}
+}
+@media(max-width:375px){
+ .mast{padding-inline:9px;gap:4px}
+ .mast .access .game-link svg{display:none}
+ .mast .access .game-link{padding-inline:8px}
+ .mast .access .resident-link{padding-inline:4px}
+ .brand img{width:26px;height:26px}
+ a.brand{font-size:15px;gap:4px}
+}
+@media(max-width:338px){.mast .brand span{display:none}.brand img{width:31px;height:31px}}
+@media(min-width:550px) and (max-width:850px) and (max-height:570px) and (orientation:landscape){
+ .av-intro{display:none}
+ .mast .brand span,.mast .brand[data-career]:not([data-career='']):after,.mast .access .creator-link span{display:none}
+ .mast .access .creator-link svg{display:block}
+ .mast .access .creator-link{width:36px}
+ #primary .nav-item{width:clamp(49px,8vw,63px)}
+ .mast .access .game-link{padding-inline:7px}
+ .mast .access button{padding-inline:5px}
+}
+@media(min-width:718px) and (max-width:850px) and (max-height:570px) and (orientation:landscape){.mast .brand span{display:block}.brand em{display:none}}
+@media(prefers-reduced-motion:reduce){.av-intro a{transition:none}}

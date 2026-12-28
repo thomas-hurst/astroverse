@@ -1,5 +1,13 @@
 # Astroverse · Decisions
 
+## 2026-12-28 · Entry and nearby conversation
+
+- Keep first use of the apartment desk, terrarium and arcade behind the corresponding in-world interaction. The cold transfer to a controllable apartment fell by about 81% in the controlled browser check. The first visit to each activity now needs a download. Offer progress, retry and return to the world, and deploy the matching engine, HTML and media as a set.
+- Keep discovery open for guests. Signed-in availability comes from the account service. Show an explicit browsing state if the service cannot confirm the complete inventory.
+- Let residents enable listening separately from speech. Show a live mic control even when chat is closed. A stale connection stops the mic, and an interrupted send returns the draft for review. This avoids automatic rebroadcast to a different group. Revisit the direct audio approach if cross-network tests show that a relay is needed.
+- Keep the public beach link stable even when copied from the local preview. The preview itself stays private to the device.
+- A vehicle preview never establishes ownership. Wait for the wallet on a direct vehicle link and resolve the sole owned model if the saved one is unavailable. This keeps a first purchase usable from the other app while preserving the on-foot start.
+
 ## 2026-12-27 · Baseline review
 
 These notes describe the design observed at `68ae1c084a62`. The date records this review. Where an original rationale is unknown, the tradeoffs below are maintenance guidance.
