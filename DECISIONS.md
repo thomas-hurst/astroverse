@@ -1,5 +1,9 @@
 # Astroverse · Decisions
 
+## 2026-12-28 · Personal dance choices
+
+A tap advances immediately through the sixteen choices. The reverse action and a separate stop control keep the sequence usable on small screens. The selector only appears after starting. A late arrival can render an existing pose without reconstructing a series of key presses. Keep the order stable across releases or version the movement contract.
+
 ## 2026-12-28 · A shared visual count
 
 Reuse the existing nearby movement updates and service time. Each client draws the steps locally, including a visitor arriving mid-dance. Keep the gesture optional and the sharing boundary identical to walking. The DJ link stays independent of the beat. Revisit timing after tests across separate networks.

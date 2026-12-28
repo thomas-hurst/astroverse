@@ -1,5 +1,9 @@
 # Astroverse · Architecture
 
+## Move selection and reactions
+
+Each on-foot direction pair occupies one of sixteen ranges. The first range preserves the original movement codes. Cycling sends the selected index and both directions together. Each side computes its own arm, foot, face and head animation from the same count. Transitions start on local selection or receipt. The booth uses the current movement connection without an extra media stream or a change to account storage.
+
 ## Shared movement
 
 The game derives a common eight-count from existing service timestamps. On foot, two unused vehicle attitude values carry dance intent and stick direction. An ordinary walk remains the zero pair. Vehicle attitude, position, appearance and voice use the same contract as before. A missed update ages out the pose. The stage lighting uses the same visual rhythm without sampling audio.

@@ -1,5 +1,9 @@
 # Astroverse · Current limitations
 
+## Changing moves
+
+A different move becomes visible after the receiving player gets the next nearby update and the character blends into the pose. A slow connection can delay a switch. The eight-count continues locally so a reconnect can join the current step. An older client needs a refresh to display the new choices.
+
 ## Shared movement
 
 Dancing follows the same nearby visibility limit as walking. An older tab needs a refresh to render the steps. The visual rhythm does not follow external playlist playback. The three-person check used separate browser contexts, a simulated phone screen and an isolated account service. To verify real network timing, have two consenting residents on separate devices join at High Tide, enter at different times, steer in opposite directions and rejoin after a connection interruption.

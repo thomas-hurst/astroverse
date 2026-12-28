@@ -1,5 +1,13 @@
 # Astroverse · Handoff
 
+## 2026-12-28 · Sixteen moves at High Tide
+
+The hidden on-foot control advances through ten dances and six full-body reactions. It includes forward and reverse selection, a stop control, keyboard and touch steering, and a shared eight-count. The [beach link](https://thomas-hurst.github.io/astroverse/play/?beach) and account requirements are unchanged. Refresh older tabs to see all sixteen.
+
+The source suite passed 355 automated tests, including 4,624 move and stick combinations. Keyboard and emulated touch covered cycling both ways and walking afterward. Three independent test sessions with isolated accounts checked equal and different moves, a late arrival, a deliberately delayed response, a lost connection and recovery. Actual users on separate networks and physical phones remain untested.
+
+The set contains 1,523 public web files including previous script paths for cached sessions. Check the complete distribution and the Draft & Co routes after deployment. A complete rollback to `3c2d7183c7e1` restores the previous shared dance.
+
 ## 2026-12-28 · Shared dancing at High Tide
 
 Signed-in residents in the shared world can see each other's steps and directional moves. The camera makes room for a group near the [DJ booth](https://thomas-hurst.github.io/astroverse/play/?beach). Solo and guest play stay local. No change to accounts, saved characters, claims or voice permissions.
