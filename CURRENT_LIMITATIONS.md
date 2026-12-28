@@ -1,5 +1,9 @@
 # Astroverse · Current limitations
 
+## Shared movement
+
+Dancing follows the same nearby visibility limit as walking. An older tab needs a refresh to render the steps. The visual rhythm does not follow external playlist playback. The three-person check used separate browser contexts, a simulated phone screen and an isolated account service. To verify real network timing, have two consenting residents on separate devices join at High Tide, enter at different times, steer in opposite directions and rejoin after a connection interruption.
+
 The public checkout contains the browser distribution. Its matching editable sources and tests were identified in a separate workspace. Rebuild from those sources, check the result against the previous release and publish only the reviewed distribution.
 
 The transfer benchmark uses desktop Chrome, including an emulated touch viewport, and a controlled local network profile. It cannot establish physical phone performance. Repeat the cold walk on target devices and collect frame times before adjusting texture or rendering budgets. Test both a slow first download and an interrupted activity.

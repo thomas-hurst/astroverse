@@ -1,5 +1,9 @@
 # Astroverse · Decisions
 
+## 2026-12-28 · A shared visual count
+
+Reuse the existing nearby movement updates and service time. Each client draws the steps locally, including a visitor arriving mid-dance. Keep the gesture optional and the sharing boundary identical to walking. The DJ link stays independent of the beat. Revisit timing after tests across separate networks.
+
 ## 2026-12-28 · Entry and nearby conversation
 
 - Keep first use of the apartment desk, terrarium and arcade behind the corresponding in-world interaction. The cold transfer to a controllable apartment fell by about 81% in the controlled browser check. The first visit to each activity now needs a download. Offer progress, retry and return to the world, and deploy the matching engine, HTML and media as a set.

@@ -1,5 +1,9 @@
 # Astroverse · Architecture
 
+## Shared movement
+
+The game derives a common eight-count from existing service timestamps. On foot, two unused vehicle attitude values carry dance intent and stick direction. An ordinary walk remains the zero pair. Vehicle attitude, position, appearance and voice use the same contract as before. A missed update ages out the pose. The stage lighting uses the same visual rhythm without sampling audio.
+
 This tree contains a browser distribution with separate entry points. Serve it under the `/astroverse/` prefix to keep absolute paths valid.
 
 | Entry | Follow the files | Responsibility |

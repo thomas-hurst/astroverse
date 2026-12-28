@@ -1,5 +1,13 @@
 # Astroverse · Handoff
 
+## 2026-12-28 · Shared dancing at High Tide
+
+Signed-in residents in the shared world can see each other's steps and directional moves. The camera makes room for a group near the [DJ booth](https://thomas-hurst.github.io/astroverse/play/?beach). Solo and guest play stay local. No change to accounts, saved characters, claims or voice permissions.
+
+The source suite passed 348 tests. Three isolated browsers using the lobby SQL exercised a late arrival, separate directions, touch input, a connection loss, rejoining and opting out. Checked guest entry, Estates tours, proximity text and optional voice separately. Live signed-in sessions on independent devices remain untested.
+
+The distribution has 1,516 web files including six previous scripts for cached clients. Check hosted bytes and Draft & Co routes after deployment. Roll back as a complete set to `5a2c6b636a54` if needed.
+
 ## 2026-12-28 · Play and Estates
 
 Updated the public distribution from the matching authoring source. The arrival screen and Estates share the inventory and use verified availability for residents. The first visit to each indoor activity now loads its data on demand. Improved nearby chat, directional voice and entry at High Tide. Corrected ownership lookup on vehicle links and the pointed models at the Marisol fireworks stand.
