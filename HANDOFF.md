@@ -1,5 +1,11 @@
 # Astroverse · Handoff
 
+## 2027-01-02 - Marisol, trails and residents
+
+Marisol has coves, dunes and a moving surf line. Follow the dirt shoulders from paved roads to explore the backcountry. Walk into the water to swim and return to the sand to stand. Jump on foot and use the assisted flight arrivals. The character update includes fitted hair, improved foot placement and vehicle transfers.
+
+All 479 automated checks passed in the editable project. The regular build passed a touch swim, ten landing and reboarding checks, and an eight-person synthetic room check. The 1,466 existing Estates files are unchanged. Keep old media paths for clients with cached scripts. The previous distribution is c8c1ca987f7602ed7b10169b7bb88f1ff278961b.
+
 ## 2026-12-28 · Sixteen moves at High Tide
 
 The hidden on-foot control advances through ten dances and six full-body reactions. It includes forward and reverse selection, a stop control, keyboard and touch steering, and a shared eight-count. The [beach link](https://thomas-hurst.github.io/astroverse/play/?beach) and account requirements are unchanged. Refresh older tabs to see all sixteen.

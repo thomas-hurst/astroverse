@@ -1,5 +1,9 @@
 # Astroverse · Decisions
 
+## 2027-01-02 - Marisol, trails and residents
+
+Continuous waves supersede the jelly surface experiment. Keep engineered edges along the working marina and preserve all parcel boundaries. Use subtle gaps and dirt shoulders for trail entrances. Landing aids stay close to the ground. Measure the equipped hair separately for camera framing and roof clearance.
+
 ## 2026-12-28 · Personal dance choices
 
 A tap advances immediately through the sixteen choices. The reverse action and a separate stop control keep the sequence usable on small screens. The selector only appears after starting. A late arrival can render an existing pose without reconstructing a series of key presses. Keep the order stable across releases or version the movement contract.

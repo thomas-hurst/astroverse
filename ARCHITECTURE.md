@@ -1,5 +1,9 @@
 # Astroverse · Architecture
 
+## 2027-01-02 - Marisol, trails and residents
+
+A common terrain survey drives the coastline, map, tyres and foot placement. The water mesh uses moving swells and shallows along the strand. Shoulder height comes from the dressed skeleton and excludes hair. Shared pose data, GPU skinning, distance-based detail and visible skeleton updates keep the nearby cast responsive in reflection passes.
+
 ## Move selection and reactions
 
 Each on-foot direction pair occupies one of sixteen ranges. The first range preserves the original movement codes. Cycling sends the selected index and both directions together. Each side computes its own arm, foot, face and head animation from the same count. Transitions start on local selection or receipt. The booth uses the current movement connection without an extra media stream or a change to account storage.

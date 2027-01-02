@@ -1,5 +1,9 @@
 # Astroverse · Current limitations
 
+## 2027-01-02 - Marisol, trails and residents
+
+Desktop Chrome and emulated touch covered this release. Physical phone performance and a live group across separate networks remain unverified. Hair uses layered strands, and distant pedestrians use simpler geometry. The western quay is an engineered harbour wall. The street grid and registered parcels remain in place.
+
 ## Changing moves
 
 A different move becomes visible after the receiving player gets the next nearby update and the character blends into the pose. A slow connection can delay a switch. The eight-count continues locally so a reconnect can join the current step. An older client needs a refresh to display the new choices.

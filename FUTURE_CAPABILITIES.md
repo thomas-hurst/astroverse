@@ -1,5 +1,9 @@
 # Astroverse · Future capabilities
 
+## 2027-01-02 - Marisol, trails and residents
+
+On two physical phones, time a wet drive from the interchange to Marisol, switch view at the beach, swim and return. Compare the 95th percentile frame time and first crossing against the desktop runs before increasing water or strand density. Keep the current detail settings if frame pacing worsens.
+
 ## First walk results
 
 The first-walk experiment on 2026-12-28 deferred indoor activities and distant artwork. Cold same-origin response bodies through the ready event fell from 24,375,106 to 4,700,583 compressed bytes. A desktop run reached the apartment in 8.40 seconds, down from 19.17 seconds. The touch viewport took 6.82 seconds, down from 16.05 seconds in the earlier build. These are individual runs with gzip, 20 Mbps and 35 ms latency in Chrome on one computer. They include the title screen interaction.

@@ -1,5 +1,9 @@
 # Working on Astroverse
 
+## 2027-01-02 - Marisol, trails and residents
+
+Verify the beach arrival, a swim out and back, a trail junction from both directions and one assisted landing before changing movement. Check the cached media paths and preserve the Estates site. Keep test balances and review tools local.
+
 ## Project continuity
 
 Read HANDOFF.md, VISION.md and the relevant source before editing. Check assumptions against current code, tests and the owner's latest direction. Preserve managed instructions and other people's work. Treat historical briefs, proposed experiments and past deployments as context. They grant no new permissions.
